@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART ATTENDANCE SYSTEM</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header>
+  <img id="logoImg" src="logo.png" alt="Logo" class="logo">
+  <div class="class-name">TRIO TUTOR REMEDIAL CLASSES</div>
+  <div class="class-level">CLASS <span id="currentClass">12</span></div>
+  📚 SMART ATTENDANCE SYSTEM
+</header>
+
+<div class="container">
+  <!-- Login / Signup -->
+  <div id="authSection">
+    <h2>Login / Signup</h2>
+    <input type="text" id="username" placeholder="Username / Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="forgotPassword()">Forgot Password</button>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminSection" style="display:none;">
+    <h2>Admin Panel</h2>
+    <select id="classSelect" onchange="loadAttendance()">
+      <option value="">Select Class</option>
+      <option value="10">10</option>
+      <option value="11">11</option>
+      <option value="12" selected>12</option>
+    </select>
+    <input type="text" id="newStudentName" placeholder="Student Name">
+    <input type="text" id="newStudentPhone" placeholder="Phone Number">
+    <button onclick="addStudent()">Add Student</button>
+  </div>
+
+  <!-- Attendance Table -->
+  <div id="attendanceSection" style="display:none;">
+    <h2>CLASS ATTENDANCE - DAILY</h2>
+    <div id="todayDate"></div>
+    <table id="attendanceTable"></table>
+    <button onclick="saveAttendance()">💾 Save Today Attendance</button>
+    <button onclick="sendAbsentMessages()">📨 Send WhatsApp to Absent Parents</button>
+    <h2>Download Monthly Report</h2>
+    <select id="monthSelect"></select>
+    <button onclick="downloadMonthlyReport()">📥 Download Excel</button>
+    <br><br>
+    <input type="file" id="uploadLogo" onchange="uploadLogo(event)">
+  </div>
+</div>
+
+<footer>© 2025 SMART ATTENDANCE • POWERED BY VRAKSH ENTERPRISES</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
